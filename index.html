@@ -208,4 +208,21 @@ setInterval(()=>{if(calme.matches||document.hidden)return;const r=t.getBoundingC
 const cris=["HO HO HO !","T'as été sage ?","Pas de retour possible !","Mes rennes ont soif !","J'ai vu ton cadeau…"];let k=0;
 t.addEventListener("pointerdown",e=>{const b=document.createElement("div");b.className="bulle";b.textContent=cris[k++%cris.length];b.style.left=Math.max(8,Math.min(e.clientX-70,innerWidth-200))+"px";b.style.top=(e.clientY+30)+"px";document.body.append(b);setTimeout(()=>b.remove(),1600);for(let i=0;i<7;i++)setTimeout(()=>largue(e.clientX+(Math.random()-.5)*130,e.clientY),i*90);joue([1319,1047,1319,1047,1568],.1)})}</script>
 <script>{const maj=()=>{const n=new Date();let f=new Date(n.getFullYear(),11,25);const jourJ=n.getMonth()===11&&n.getDate()===25;if(n>f&&!jourJ)f=new Date(n.getFullYear()+1,11,25);const r=Math.max(0,Math.floor((f-n)/1000));[["cj",r/86400|0],["ch",(r/3600|0)%24],["cm",(r/60|0)%60],["cs",r%60]].forEach(([id,v])=>document.getElementById(id).textContent=String(v).padStart(2,"0"));document.getElementById("titre-rebours").textContent=jourJ?"Joyeux Noël !":"Noël arrive dans"};maj();setInterval(maj,1000)}</script>
+<style>
+@media (min-width:900px){
+main{max-width:1080px;padding:16px 32px 80px}
+.g{max-width:900px;height:70px;margin:0 auto}
+main>img{width:320px}
+#accueil{display:grid;grid-template-columns:repeat(6,1fr);gap:0 24px;align-items:start;margin-top:18px}
+#accueil>.cadre{grid-column:1/4;grid-row:1/3;align-self:center}#accueil>.cadre img{width:100%}
+#accueil>p{grid-column:4/7;grid-row:1;font-size:1.4rem;align-self:end}
+#accueil>#noms{grid-column:4/7;grid-row:2;gap:14px;font-size:1.4rem}
+#accueil>.carte{grid-column:span 2;grid-row:3;align-self:stretch;margin-top:36px;display:flex;flex-direction:column;justify-content:center}
+#code,#reveal{max-width:520px;margin:20px auto 0}
+#porte img.titre{width:360px}#porte .cadre{width:min(620px,90vw,75vh)}#porte{font-size:1.4rem}#porte .titre{max-height:16vh;object-fit:contain}
+body>.traineau{width:380px!important}body>.traineau:not(.nuit){width:300px!important}
+.rive2{height:120px}
+}
+@media (min-width:900px) and (max-height:820px){#porte img.titre{width:260px}#porte .cadre{width:min(480px,62vh)}#porte p{margin:8px 0}#porte #entrer{margin-top:8px}}
+</style>
 </body></html>
